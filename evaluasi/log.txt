@@ -1,0 +1,31 @@
+FreshScan GPT, dihitung ulang 26 Desember 2026 dari model dan dataset asli.
+Split: 70/15/15 stratified, seed 42 (37.531 latih, 8.042 validasi, 8.043 uji).
+Catatan: ResNet-50 di sini salah 112 dari 8.043 gambar, sedangkan notebook asli mencatat 113 (98,60%). Selisih satu gambar ini kemungkinan karena versi library yang berbeda.
+CNN dari nol cocok persis dengan notebook asli: 399 salah, 95,04%.
+
+Punya salinan di data latih menurut nama berkas: 3061
+Punya salinan menurut isi gambar saja (kemiripan >= 0,97): 2415
+Total: 5476 dari 8043 (68,1%)
+
+Himpunan uji                       Model         n     kelas  salah  akurasi  Wilson 95%     macro F1
+Semua gambar uji                   CNN dari nol  8043  44     399    95,04%   94,54-95,49    0,9569
+Semua gambar uji                   ResNet-50     8043  44     112    98,61%   98,33-98,84    0,9863
+Tanpa salinan menurut nama         CNN dari nol  4982  42     297    94,04%   93,35-94,66    0,9467
+Tanpa salinan menurut nama         ResNet-50     4982  42     82     98,35%   97,96-98,67    0,9842
+Tanpa salinan nama dan isi (0,97)  CNN dari nol  2567  30     266    89,64%   88,40-90,76    0,8879   <- hasil utama di README
+Tanpa salinan nama dan isi (0,97)  ResNet-50     2567  30     77     97,00%   96,27-97,59    0,9653   <- hasil utama di README
+
+Kalau batas kemiripannya diubah (ResNet-50):
+batas 0,99: n=2831, 97,24%   | batas 0,98: n=2669, 97,12%   | batas 0,96: n=2456, 96,86%
+batas 0,95: n=2354, 96,81%   | batas 0,93: n=2124, 96,70%   | batas 0,90: n=1805, 96,34%
+
+F1 ResNet-50 per kelas (jumlah gambar), dari yang terlemah:
+Potato_Rotten 0,870 (66) | Carrot_Rotten 0,901 (57) | Bellpepper_Rotten 0,904 (74) | Cucumber_Rotten 0,933 (39) | Pomegranate_Fresh 0,935 (33)
+Lime_Fresh 0,944 (18) | Tomato_Rotten 0,946 (68) | Carrot_Fresh 0,948 (67) | Orange_Rotten 0,949 (152) | Pomegranate_Rotten 0,953 (51)
+Bellpepper_Fresh 0,960 (72) | Potato_Fresh 0,964 (56) | Mango_Fresh 0,966 (58) | Cucumber_Fresh 0,966 (43) | Orange_Fresh 0,967 (207)
+Apple_Rotten 0,970 (119) | Lime_Rotten 0,981 (76) | Mango_Rotten 0,981 (78) | Jujube_Rotten 0,982 (28) | Guava_Rotten 0,983 (60)
+Banana_Fresh 0,985 (163) | Banana_Rotten 0,986 (171) | Apple_Fresh 0,986 (250) | Guava_Fresh 0,997 (200)
+1,000: Jujube_Fresh (30), Grapes_Rotten (29), Grapes_Fresh (30), Strawberry_Fresh (110), Strawberry_Rotten (109), Tomato_Fresh (53)
+
+Kelas yang semua gambar ujinya punya salinan, jadi tidak bisa dinilai (14):
+Bitter_Gourd, Grape, Kaki, Papaya, Peach, Pear, Watermelon (masing-masing Fresh dan Rotten)

@@ -1,0 +1,12 @@
+dataset/
+models/*
+!models/README.md
+*.pth
+*.safetensors
+*.zip
+*.png
+!gambar/*.png
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env

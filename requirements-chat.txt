@@ -1,0 +1,6 @@
+# Tambahan supaya chat memakai Phi-2 + LoRA
+-r requirements.txt
+transformers>=4.40.0
+peft>=0.10.0
+accelerate>=0.25.0
+safetensors>=0.4.0
